@@ -8,6 +8,8 @@
     "server": "node server/index.js",
     "start": "node server/index.js",
     "test:server": "node server/test-inmemory.js",
+    "test:components": "cypress run --component",
+    "cypress:open": "cypress open --component",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",

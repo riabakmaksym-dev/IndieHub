@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { api } from '../services/api';
 import styles from './Profile.module.css';
 
 export const Profile = () => {
@@ -11,6 +13,37 @@ export const Profile = () => {
   const [newSkill, setNewSkill] = useState('');
   const [isSaved, setIsSaved] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  const [isPublishedAsSpec, setIsPublishedAsSpec] = useState(false);
+  const [isPublishingSpec, setIsPublishingSpec] = useState(false);
+  const [userTeams, setUserTeams] = useState([]);
+  const [loadingTeams, setLoadingTeams] = useState(true);
+
+  useEffect(() => {
+    if (user) {
+      api.getTeams().then((allTeams) => {
+        const myTeams = (allTeams || []).filter((t) => {
+          const isOwner = t.ownerId === user.id || t.authorName === user.username;
+          const isMember = Array.isArray(t.members) && t.members.some(
+            (m) => (m.username && m.username.toLowerCase() === user.username.toLowerCase()) ||
+                   (m.name && m.name.toLowerCase() === user.username.toLowerCase())
+          );
+          return isOwner || isMember;
+        });
+        setUserTeams(myTeams);
+        setLoadingTeams(false);
+      });
+
+      api.getDevelopers().then((devs) => {
+        const isFound = (devs || []).some(
+          (d) => (d.userId && d.userId === user.id) ||
+                 (d.username && d.username.toLowerCase() === `@${user.username.toLowerCase()}`) ||
+                 (d.username && d.username.toLowerCase() === user.username.toLowerCase())
+        );
+        setIsPublishedAsSpec(isFound);
+      });
+    }
+  }, [user]);
 
   const handleAddSkill = () => {
     if (newSkill.trim() && !skills.includes(newSkill.trim())) {
@@ -37,6 +70,30 @@ export const Profile = () => {
     }
   };
 
+  const handlePublishAsSpecialist = async () => {
+    if (!user) return;
+    setIsPublishingSpec(true);
+    try {
+      await api.registerDeveloper({
+        name: user.username,
+        username: user.username,
+        role,
+        roles: [role],
+        skills: skills.length ? skills : ['Unity', 'C#'],
+        availability: 'Вільний',
+        bio: bio || 'Спеціаліст платформи IndieHub',
+        userId: user.id
+      });
+      setIsPublishedAsSpec(true);
+      setIsSaved(true);
+      setTimeout(() => setIsSaved(false), 3000);
+    } catch {
+      alert('Помилка при публікації анкети');
+    } finally {
+      setIsPublishingSpec(false);
+    }
+  };
+
   return (
     <div className={styles.page}>
       <div className={styles.topBadge}>+ IndieHub</div>
@@ -48,7 +105,7 @@ export const Profile = () => {
 
         {isSaved && (
           <div className={styles.successAlert}>
-            ✓ Профіль успішно оновлено!
+            ✓ Дані профілю успішно збережено!
           </div>
         )}
 
@@ -124,10 +181,74 @@ export const Profile = () => {
             </select>
           </div>
 
+          <div className={styles.specSection}>
+            <div className={styles.specSectionHeader}>
+              <span className={styles.specTitle}>Статус у каталозі спеціалістів</span>
+              {isPublishedAsSpec && <span className={styles.specBadge}>Опубліковано</span>}
+            </div>
+            <p className={styles.specDesc}>
+              {isPublishedAsSpec
+                ? 'Ваша анкета опублікована у вкладці «Знайти учасників». Інші розробники можуть бачити ваш стек та надсилати запрошення до своїх ігор.'
+                : 'Опублікуйте свій профіль у розділі спеціалістів, щоб творці інді-ігор могли знайти вас та запросити до своєї команди.'}
+            </p>
+            <button
+              type="button"
+              className={styles.specPublishBtn}
+              onClick={handlePublishAsSpecialist}
+              disabled={isPublishingSpec}
+            >
+              {isPublishingSpec
+                ? 'Публікація...'
+                : isPublishedAsSpec
+                ? 'Оновити мою анкету в каталозі спеціалістів'
+                : 'Зареєструватися як спеціаліст'}
+            </button>
+          </div>
+
           <button type="submit" className={styles.submitBtn} disabled={isLoading}>
             {isLoading ? 'Збереження...' : 'Зберегти профіль'}
           </button>
         </form>
+      </div>
+
+      <div className={styles.teamsCard}>
+        <span className={styles.badge}>КОМАНДИ ТА ЗАПРОШЕННЯ</span>
+        <h2 className={styles.title}>Мої проєкти та команди</h2>
+        <p className={styles.subtitle}>Команди, які ви створили або куди вас запросили до розробки.</p>
+
+        {loadingTeams ? (
+          <p className={styles.noTeamsNote}>Завантаження ваших команд...</p>
+        ) : userTeams.length === 0 ? (
+          <p className={styles.noTeamsNote}>
+            Вас ще не запросили до інших команд і ви ще не створили власну.
+            <br />
+            Створіть свій проєкт або зареєструйтесь як спеціаліст, щоб отримати запрошення!
+          </p>
+        ) : (
+          <div className={styles.teamsList}>
+            {userTeams.map((team) => {
+              const myMember = (team.members || []).find(
+                (m) => (m.username && m.username.toLowerCase() === user.username.toLowerCase()) ||
+                       (m.name && m.name.toLowerCase() === user.username.toLowerCase())
+              );
+              const isOwner = team.ownerId === user.id || team.authorName === user.username;
+
+              return (
+                <div key={team.id} className={styles.teamItem}>
+                  <div className={styles.teamInfo}>
+                    <div className={styles.teamItemTitle}>{team.title}</div>
+                    <div className={styles.teamItemRole}>
+                      {isOwner ? '👑 Власник (Тімлід)' : `💼 Роль: ${myMember?.role || 'Учасник'}`}
+                    </div>
+                  </div>
+                  <Link to={`/teams/${team.id}`} className={styles.teamLinkBtn}>
+                    Переглянути ➔
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

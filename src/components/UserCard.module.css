@@ -1,4 +1,3 @@
-
 .card {
   background-color: #ffffff;
   border-radius: 16px;
@@ -8,6 +7,12 @@
   flex-direction: column;
   gap: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
 .header {
@@ -27,6 +32,7 @@
   align-items: center;
   justify-content: center;
   font-size: 16px;
+  flex-shrink: 0;
 }
 
 .userInfo {
@@ -44,6 +50,11 @@
   font-size: 12px;
   color: #64748b;
   margin-top: 2px;
+}
+
+.availText {
+  color: #16a34a;
+  font-weight: 600;
 }
 
 .projectsCount {
@@ -99,9 +110,25 @@
   background-color: #2563eb;
   color: #ffffff;
   border: none;
-  padding: 6px 14px;
+  padding: 8px 16px;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.inviteBtn:hover {
+  background-color: #1d4ed8;
+}
+
+.invitedBtn {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: default;
 }
