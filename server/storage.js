@@ -94,8 +94,57 @@ class Storage {
     return team;
   }
 
+  addTeamMember(teamId, member) {
+    const team = this.findTeamById(teamId);
+    if (!team) return null;
+
+    if (!Array.isArray(team.members)) {
+      team.members = [];
+    }
+
+    const alreadyIn = team.members.some(
+      (m) =>
+        (m.username && member.username && m.username.toLowerCase() === member.username.toLowerCase()) ||
+        (m.name && member.name && m.name.toLowerCase() === member.name.toLowerCase())
+    );
+
+    if (!alreadyIn) {
+      team.members.push({
+        id: member.id || 'm-' + Date.now(),
+        name: member.name || member.username,
+        username: member.username || '',
+        role: member.role || 'Учасник команди',
+        initials: (member.initials || (member.name || member.username || 'УК')).replace('@', '').slice(0, 2).toUpperCase(),
+        isOwner: false
+      });
+      team.membersCount = team.members.length;
+      this.save();
+    }
+
+    return team;
+  }
+
   getDevelopers() {
     return this.data.developers;
+  }
+
+  createDeveloper(dev) {
+    const index = this.data.developers.findIndex(
+      (d) =>
+        (dev.userId && d.userId === dev.userId) ||
+        (dev.username && d.username.toLowerCase() === dev.username.toLowerCase()) ||
+        (dev.id && d.id === dev.id)
+    );
+
+    if (index !== -1) {
+      this.data.developers[index] = { ...this.data.developers[index], ...dev };
+      this.save();
+      return this.data.developers[index];
+    } else {
+      this.data.developers.unshift(dev);
+      this.save();
+      return dev;
+    }
   }
 }
 

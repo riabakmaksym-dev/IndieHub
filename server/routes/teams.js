@@ -110,4 +110,28 @@ router.post('/', optionalAuthMiddleware, (req, res) => {
   }
 });
 
+router.post('/:id/members', (req, res) => {
+  try {
+    const { name, role, username, initials } = req.body;
+    if (!name && !username) {
+      return res.status(400).json({ error: 'Вкажіть імʼя або нікнейм учасника' });
+    }
+
+    const updatedTeam = storage.addTeamMember(req.params.id, {
+      name: name || username,
+      role: role || 'Учасник команди',
+      username: username || '',
+      initials: initials || (name || username).replace('@', '').slice(0, 2).toUpperCase()
+    });
+
+    if (!updatedTeam) {
+      return res.status(404).json({ error: 'Команду не знайдено' });
+    }
+
+    return res.json(updatedTeam);
+  } catch {
+    return res.status(500).json({ error: 'Помилка сервера при додаванні учасника до команди' });
+  }
+});
+
 export default router;

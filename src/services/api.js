@@ -88,9 +88,74 @@ const localFallback = {
     return newTeam;
   },
 
+  addTeamMember(teamId, memberData) {
+    const teams = this.getTeams();
+    const team = teams.find((t) => String(t.id) === String(teamId));
+    if (!team) throw new Error('Команду не знайдено');
+
+    if (!Array.isArray(team.members)) team.members = [];
+
+    const alreadyIn = team.members.some(
+      (m) =>
+        (m.username && memberData.username && m.username.toLowerCase() === memberData.username.toLowerCase()) ||
+        (m.name && memberData.name && m.name.toLowerCase() === memberData.name.toLowerCase())
+    );
+
+    if (!alreadyIn) {
+      team.members.push({
+        id: 'm-' + Date.now(),
+        name: memberData.name || memberData.username,
+        username: memberData.username || '',
+        role: memberData.role || 'Учасник команди',
+        initials: (memberData.initials || (memberData.name || memberData.username || 'УК')).replace('@', '').slice(0, 2).toUpperCase(),
+        isOwner: false
+      });
+      team.membersCount = team.members.length;
+      localStorage.setItem(STORAGE_KEYS.TEAMS, JSON.stringify(teams));
+    }
+    return team;
+  },
+
   getDevelopers() {
     const data = localStorage.getItem(STORAGE_KEYS.DEVELOPERS);
     return JSON.parse(data || '[]');
+  },
+
+  registerDeveloper(devData) {
+    const devs = this.getDevelopers();
+    const cleanUsername = devData.username
+      ? (devData.username.startsWith('@') ? devData.username : `@${devData.username}`)
+      : `@${(devData.name || 'dev').toLowerCase().replace(/\s+/g, '_')}`;
+
+    const dev = {
+      id: 'dev-' + Date.now(),
+      initials: (devData.name || cleanUsername).replace('@', '').slice(0, 2).toUpperCase(),
+      username: cleanUsername,
+      name: devData.name || cleanUsername.replace('@', ''),
+      role: devData.role || 'Програміст',
+      roles: Array.isArray(devData.roles) && devData.roles.length ? devData.roles : [devData.role || 'Програміст'],
+      skills: Array.isArray(devData.skills) && devData.skills.length ? devData.skills : ['Unity'],
+      rating: devData.rating || 90,
+      projects: devData.projects || 1,
+      availability: devData.availability || 'Вільний',
+      bio: devData.bio || '',
+      userId: devData.userId || null
+    };
+
+    const index = devs.findIndex(
+      (d) =>
+        (dev.userId && d.userId === dev.userId) ||
+        (d.username && d.username.toLowerCase() === cleanUsername.toLowerCase())
+    );
+
+    if (index !== -1) {
+      devs[index] = { ...devs[index], ...dev };
+    } else {
+      devs.unshift(dev);
+    }
+
+    localStorage.setItem(STORAGE_KEYS.DEVELOPERS, JSON.stringify(devs));
+    return dev;
   },
 
   login({ email, password }) {
@@ -229,6 +294,29 @@ export const api = {
     }
   },
 
+  async addTeamMember(teamId, memberData) {
+    try {
+      const res = await fetch(`${API_BASE_URL}/teams/${teamId}/members`, {
+        method: 'POST',
+        headers: getHeaders(true),
+        body: JSON.stringify(memberData)
+      });
+      if (isServerDown(res)) {
+        return localFallback.addTeamMember(teamId, memberData);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Помилка сервера (${res.status})`);
+      }
+      return data;
+    } catch (err) {
+      if (err.name === 'TypeError' || err.message.includes('fetch')) {
+        return localFallback.addTeamMember(teamId, memberData);
+      }
+      throw err;
+    }
+  },
+
   async getDevelopers(params = {}) {
     const query = new URLSearchParams();
     if (params.role) query.append('role', params.role);
@@ -251,6 +339,29 @@ export const api = {
     } catch (err) {
       if (err.name === 'TypeError' || err.message.includes('fetch')) {
         return localFallback.getDevelopers();
+      }
+      throw err;
+    }
+  },
+
+  async registerDeveloper(devData) {
+    try {
+      const res = await fetch(`${API_BASE_URL}/developers`, {
+        method: 'POST',
+        headers: getHeaders(true),
+        body: JSON.stringify(devData)
+      });
+      if (isServerDown(res)) {
+        return localFallback.registerDeveloper(devData);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Помилка сервера (${res.status})`);
+      }
+      return data;
+    } catch (err) {
+      if (err.name === 'TypeError' || err.message.includes('fetch')) {
+        return localFallback.registerDeveloper(devData);
       }
       throw err;
     }

@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40px 20px;
+  padding: 40px 20px 60px 20px;
   background-color: #f0f5ff;
 }
 
@@ -20,12 +20,13 @@
 .card {
   background-color: #ffffff;
   border-radius: 24px;
-  padding: 40px;
+  padding: 36px;
   width: 100%;
-  max-width: 500px;
+  max-width: 540px;
   box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
   border: 1px solid #e8f0fe;
   text-align: center;
+  margin-bottom: 24px;
 }
 
 .badge {
@@ -70,13 +71,7 @@
   align-items: center;
   justify-content: center;
   font-size: 24px;
-}
-
-.uploadLink {
-  color: #2563eb;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
+  font-weight: 800;
 }
 
 .form {
@@ -128,6 +123,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
 }
 
 .addBtn {
@@ -136,7 +132,7 @@
   color: #2563eb;
   font-size: 12px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 6px 14px;
   border-radius: 8px;
   cursor: pointer;
 }
@@ -161,8 +157,13 @@
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  margin-top: 12px;
+  margin-top: 8px;
 }
+
+.submitBtn:hover {
+  background-color: #1d4ed8;
+}
+
 .successAlert {
   background-color: #dcfce7;
   color: #166534;
@@ -180,7 +181,8 @@
 }
 
 .skillInput {
-  padding: 6px 12px;
+  flex: 1;
+  padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   font-size: 13px;
@@ -189,4 +191,126 @@
 
 .skillInput:focus {
   border-color: #2563eb;
+}
+
+.specSection {
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  margin-top: 12px;
+}
+
+.specSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.specTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.specBadge {
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.specDesc {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.specPublishBtn {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+
+.specPublishBtn:hover {
+  background-color: #1e293b;
+}
+
+.teamsCard {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 36px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+  border: 1px solid #e8f0fe;
+  text-align: left;
+}
+
+.teamsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.teamItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.teamInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.teamItemTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.teamItemRole {
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.teamLinkBtn {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #eff6ff;
+}
+
+.teamLinkBtn:hover {
+  background-color: #dbeafe;
+}
+
+.noTeamsNote {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  padding: 20px 0;
+  line-height: 1.5;
 }

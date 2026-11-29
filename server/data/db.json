@@ -1,6 +1,70 @@
 {
   "teams": [
     {
+      "id": "1795632043654",
+      "title": "Galaxy Quest",
+      "genre": "Космосим",
+      "engine": "Unity",
+      "category": "КОСМОСИМ • UNITY",
+      "description": "Нова космічна сага для лабораторної роботи №6",
+      "rolesNeeded": [
+        "3D-художник",
+        "Саунд-дизайнер"
+      ],
+      "neededRole": "3D-художник",
+      "membersCount": 2,
+      "status": "Набір",
+      "communicationUrl": "",
+      "ownerId": "user-1795632043533",
+      "authorName": "User_1795632043403",
+      "members": [
+        {
+          "id": "m-1795632043654",
+          "name": "User_1795632043403",
+          "role": "Тімлід",
+          "initials": "US",
+          "isOwner": true
+        },
+        {
+          "id": "m-1795632043659",
+          "name": "Олена Левицька",
+          "username": "@artlena_2d",
+          "role": "2D-художник",
+          "initials": "ОЛ",
+          "isOwner": false
+        }
+      ],
+      "createdAt": "2026-11-25T18:40:43.654Z"
+    },
+    {
+      "id": "1795374380772",
+      "title": "Galaxy Quest",
+      "genre": "Космосим",
+      "engine": "Unity",
+      "category": "КОСМОСИМ • UNITY",
+      "description": "Нова космічна сага для лабораторної роботи №6",
+      "rolesNeeded": [
+        "3D-художник",
+        "Саунд-дизайнер"
+      ],
+      "neededRole": "3D-художник",
+      "membersCount": 1,
+      "status": "Набір",
+      "communicationUrl": "",
+      "ownerId": "user-1795374380621",
+      "authorName": "User_1795374380499",
+      "members": [
+        {
+          "id": "m-1795374380772",
+          "name": "User_1795374380499",
+          "role": "Тімлід",
+          "initials": "US",
+          "isOwner": true
+        }
+      ],
+      "createdAt": "2026-11-22T19:06:20.772Z"
+    },
+    {
       "id": "1794763456117",
       "title": "HOI5",
       "genre": "Стратегія",
@@ -210,6 +274,27 @@
   ],
   "developers": [
     {
+      "id": "dev-1795632043657",
+      "initials": "US",
+      "username": "@User_1795632043403",
+      "name": "User_1795632043403",
+      "role": "Програміст",
+      "roles": [
+        "Програміст",
+        "Геймдизайнер"
+      ],
+      "skills": [
+        "Unity",
+        "C#",
+        "Godot"
+      ],
+      "rating": 90,
+      "projects": 1,
+      "availability": "Вільний",
+      "bio": "Тестовий спеціаліст",
+      "userId": null
+    },
+    {
       "id": "dev-1",
       "initials": "PD",
       "username": "@pixel_dev",
@@ -375,6 +460,36 @@
       ],
       "role": "Програміст",
       "createdAt": "2026-11-15T17:23:33.938Z"
+    },
+    {
+      "id": "user-1795374380621",
+      "username": "User_1795374380499",
+      "email": "student_1795374380499@example.com",
+      "password": "$2b$10$.2NTvPzJ5IEM06nqr1J.u.q51l/rzyBWG0pTYXlmSI2Joylxla0Ca",
+      "bio": "Fullstack розробник інді-ігор",
+      "skills": [
+        "React",
+        "Node.js",
+        "Express",
+        "Unity"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-11-22T19:06:20.621Z"
+    },
+    {
+      "id": "user-1795632043533",
+      "username": "User_1795632043403",
+      "email": "student_1795632043403@example.com",
+      "password": "$2b$10$wuCIrsZuQJwCCagT2SsTeOq7QDsucgpVhhDru9gtw7gtuO7Yd4rMm",
+      "bio": "Fullstack розробник інді-ігор",
+      "skills": [
+        "React",
+        "Node.js",
+        "Express",
+        "Unity"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-11-25T18:40:43.533Z"
     }
   ]
 }

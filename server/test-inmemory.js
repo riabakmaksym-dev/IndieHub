@@ -111,6 +111,30 @@ const run = async () => {
   const r9 = await dispatch('GET', `/api/teams/${newTeamId}`);
   console.log('✓ GET /api/teams/:id:', r9.statusCode === 200 && r9.body.id === newTeamId);
 
+  const r10 = await dispatch('POST', '/api/developers', {
+    headers: { Authorization: `Bearer ${token}` },
+    body: {
+      name: testUser,
+      username: testUser,
+      role: 'Програміст',
+      roles: ['Програміст', 'Геймдизайнер'],
+      skills: ['Unity', 'C#', 'Godot'],
+      availability: 'Вільний',
+      bio: 'Тестовий спеціаліст'
+    }
+  });
+  console.log('✓ POST /api/developers:', r10.statusCode === 201 && r10.body.username.includes(testUser));
+
+  const r11 = await dispatch('POST', `/api/teams/${newTeamId}/members`, {
+    headers: { Authorization: `Bearer ${token}` },
+    body: {
+      name: 'Олена Левицька',
+      username: '@artlena_2d',
+      role: '2D-художник'
+    }
+  });
+  console.log('✓ POST /api/teams/:id/members:', r11.statusCode === 200 && r11.body.membersCount >= 2);
+
   console.log('\nAll tests passed.');
 };
 
