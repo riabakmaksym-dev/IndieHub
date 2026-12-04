@@ -1,17 +1,14 @@
 describe('IndieHub — базові перевірки', () => {
   beforeEach(() => {
-    cy.visit('http://localhost:5173');
+    cy.resetAppState();
+    cy.visit('/');
   });
 
-  it('головна сторінка відкривається', () => {
+  it('застосунок завантажується та відображає базову структуру', () => {
     cy.get('body').should('be.visible');
-  });
-
-  it('HTML-сторінка має заголовок', () => {
     cy.title().should('not.be.empty');
-  });
-
-  it('застосунок має кореневий елемент React', () => {
     cy.get('#root').should('exist');
+    cy.get('header').should('be.visible').and('contain.text', 'IndieHub');
+    cy.get('footer').should('be.visible').and('contain.text', '© 2026 IndieHub');
   });
 });
