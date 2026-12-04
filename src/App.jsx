@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -15,6 +15,8 @@ import NotFound from './pages/NotFound.jsx';
 
 function App() {
   const { isAuthenticated } = useAuth();
+  const location = useLocation();
+  const redirectTarget = location.state?.from?.pathname || '/';
 
   return (
     <>
@@ -27,7 +29,7 @@ function App() {
           />
           <Route
             path="/login"
-            element={isAuthenticated ? <Navigate to="/" replace /> : <Login />}
+            element={isAuthenticated ? <Navigate to={redirectTarget} replace /> : <Login />}
           />
           <Route
             path="/register"

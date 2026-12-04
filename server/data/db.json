@@ -1,6 +1,69 @@
 {
   "teams": [
     {
+      "id": "1796386172303",
+      "title": "Profile Team 1796386161163",
+      "genre": "RPG",
+      "engine": "Godot",
+      "category": "RPG • GODOT",
+      "description": "Створення нової гри.",
+      "rolesNeeded": [
+        "Програміст"
+      ],
+      "neededRole": "Програміст",
+      "membersCount": 1,
+      "status": "Набір",
+      "communicationUrl": "",
+      "ownerId": "user-1796386165147",
+      "authorName": "SpecDev_1796386161163",
+      "members": [
+        {
+          "id": "m-1796386172303",
+          "name": "SpecDev_1796386161163",
+          "role": "Тімлід",
+          "initials": "SP",
+          "isOwner": true
+        }
+      ],
+      "createdAt": "2026-12-04T12:09:32.303Z"
+    },
+    {
+      "id": "1796386155184",
+      "title": "Starlight Odyssey 1796386146765",
+      "genre": "Стратегія",
+      "engine": "Godot",
+      "category": "СТРАТЕГІЯ • GODOT",
+      "description": "Покрокова космічна стратегія на Godot.",
+      "rolesNeeded": [
+        "Програміст",
+        "2D-художник"
+      ],
+      "neededRole": "Програміст",
+      "membersCount": 2,
+      "status": "Набір",
+      "communicationUrl": "https://t.me/starlight_1796386146765",
+      "ownerId": "user-1796386150695",
+      "authorName": "Lead_1796386146765",
+      "members": [
+        {
+          "id": "m-1796386155184",
+          "name": "Lead_1796386146765",
+          "role": "Тімлід",
+          "initials": "LE",
+          "isOwner": true
+        },
+        {
+          "id": "m-1796386157582",
+          "name": "Олена Левицька",
+          "username": "@artlena_2d",
+          "role": "Lead 2D-Artist",
+          "initials": "AL",
+          "isOwner": false
+        }
+      ],
+      "createdAt": "2026-12-04T12:09:15.184Z"
+    },
+    {
       "id": "1795632043654",
       "title": "Galaxy Quest",
       "genre": "Космосим",
@@ -274,6 +337,25 @@
   ],
   "developers": [
     {
+      "id": "dev-1796386170485",
+      "initials": "SP",
+      "username": "@SpecDev_1796386161163",
+      "name": "SpecDev_1796386161163",
+      "role": "Геймдизайнер",
+      "roles": [
+        "Геймдизайнер"
+      ],
+      "skills": [
+        "Blender",
+        "Godot"
+      ],
+      "rating": 90,
+      "projects": 1,
+      "availability": "Шукає проєкт",
+      "bio": "Розробник ігор на Godot та Blender.",
+      "userId": "user-1796386165147"
+    },
+    {
       "id": "dev-1795632043657",
       "initials": "US",
       "username": "@User_1795632043403",
@@ -490,6 +572,90 @@
       ],
       "role": "Програміст",
       "createdAt": "2026-11-25T18:40:43.533Z"
+    },
+    {
+      "id": "user-1796386120386",
+      "username": "E2EUser_1796386117735",
+      "email": "e2e_1796386117735@example.com",
+      "password": "$2b$10$bAm2Hha0qChVkiRodhVhPuXuTMTse2O4uf5QP.JTGP/ynOyFf5cAy",
+      "bio": "",
+      "skills": [
+        "Розробка"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-12-04T12:08:40.386Z"
+    },
+    {
+      "id": "user-1796386126228",
+      "username": "LoginTester_1796386122954",
+      "email": "login_1796386122954@example.com",
+      "password": "$2b$10$z9VZ6uGSsx4JYCaju33QL.TQaktn1wBxzohkvR3JKkP19mXUdeKtG",
+      "bio": "",
+      "skills": [
+        "Розробка"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-12-04T12:08:46.228Z"
+    },
+    {
+      "id": "user-1796386134478",
+      "username": "Explorer_1796386130630",
+      "email": "explorer_1796386130630@example.com",
+      "password": "$2b$10$lqYSfAcTiJwp7yULiNJX6uBC74FJBrDZOFsSNbEuZ2VGyDhwwRnye",
+      "bio": "",
+      "skills": [
+        "Розробка"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-12-04T12:08:54.478Z"
+    },
+    {
+      "id": "user-1796386139710",
+      "username": "Explorer_1796386136478",
+      "email": "explorer_1796386136478@example.com",
+      "password": "$2b$10$6JW7ftC.gbdj1vjclcCKM.mEufQ6cTqdHZMg48Lm1sQg6BfOxVp5i",
+      "bio": "",
+      "skills": [
+        "Розробка"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-12-04T12:08:59.710Z"
+    },
+    {
+      "id": "user-1796386143940",
+      "username": "Explorer_1796386140874",
+      "email": "explorer_1796386140874@example.com",
+      "password": "$2b$10$blo/Kwl/gumHvelTERx5EOk8KFmVDXUC27Gu9IRFwkzd.LCZd1JrG",
+      "bio": "",
+      "skills": [
+        "Розробка"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-12-04T12:09:03.940Z"
+    },
+    {
+      "id": "user-1796386150695",
+      "username": "Lead_1796386146765",
+      "email": "lead_1796386146765@example.com",
+      "password": "$2b$10$RWaKbEYwZdtuLzZTAPHbDuXzmUVIi8wNErqJNHKk6oOrozxTGXz3u",
+      "bio": "",
+      "skills": [
+        "Розробка"
+      ],
+      "role": "Програміст",
+      "createdAt": "2026-12-04T12:09:10.695Z"
+    },
+    {
+      "id": "user-1796386165147",
+      "username": "SpecDev_1796386161163",
+      "email": "spec_1796386161163@example.com",
+      "password": "$2b$10$tbt7IL2Bw9sodmjNi4dLeOK4Cg/1Fg1gmAL3yUCkWTpE1adoJ9Uni",
+      "bio": "Розробник ігор на Godot та Blender.",
+      "skills": [
+        "Blender"
+      ],
+      "role": "Геймдизайнер",
+      "createdAt": "2026-12-04T12:09:25.147Z"
     }
   ]
 }
