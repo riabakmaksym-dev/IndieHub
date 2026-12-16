@@ -9,14 +9,12 @@ describe('Навігація, публічні маршрути та захис�
     cy.contains('h1', 'Форма реєстрації').should('be.visible');
   });
 
-  it('блокує доступ до захищених сторінок /profile та /create-team для гостя', () => {
-    cy.visit('/profile');
-    cy.location('pathname').should('eq', '/login');
-    cy.contains('h1', 'Вхід до акаунта').should('be.visible');
-
-    cy.visit('/create-team');
-    cy.location('pathname').should('eq', '/login');
-    cy.contains('h1', 'Вхід до акаунта').should('be.visible');
+  it('блокує доступ до всіх сторінок застосунку для гостя та перенаправляє на /login', () => {
+    ['/profile', '/create-team', '/developers', '/teams', '/teams/1'].forEach((route) => {
+      cy.visit(route);
+      cy.location('pathname').should('eq', '/login');
+      cy.contains('h1', 'Вхід до акаунта').should('be.visible');
+    });
   });
 
   it('перенаправляє неіснуючі маршрути на сторінку 404 з можливістю повернення', () => {
@@ -42,8 +40,17 @@ describe('Навігація, публічні маршрути та захис�
     cy.get('footer').should('contain.text', '© 2026 IndieHub');
   });
 
-  it('дозволяє гостю переглядати публічний каталог команд, деталі команди та обробляє неіснуючу команду', () => {
+  it('дозволяє авторизованому користувачу переглядати каталог команд, деталі команди та обробляє неіснуючу команду', () => {
+    const uid = Date.now();
+    cy.registerViaUI({
+      username: `GuardUser_${uid}`,
+      email: `guard_${uid}@example.com`,
+      password: 'password123'
+    });
+
     cy.visit('/teams');
+    cy.contains('h1', 'Мої команди').should('be.visible');
+    cy.contains('button', 'Усі команди').click();
     cy.contains('h1', 'Усі команди').should('be.visible');
     cy.contains('Echoes of Aether').should('be.visible');
     cy.contains('Pixel Nomads').should('be.visible');
@@ -56,16 +63,5 @@ describe('Навігація, публічні маршрути та захис�
     cy.contains('h2', 'Команду не знайдено').should('be.visible');
     cy.contains('a', 'Повернутися до списку').click();
     cy.location('pathname').should('eq', '/teams');
-  });
-
-  it('перенаправляє гостя на /login при спробі зареєструватися спеціалістом або запросити учасника', () => {
-    cy.visit('/developers');
-    cy.contains('h1', 'Знайти учасників').should('be.visible');
-    cy.contains('button', 'Зареєструватися як спеціаліст').click();
-    cy.location('pathname').should('eq', '/login');
-
-    cy.visit('/developers');
-    cy.contains('button', 'Запросити').first().click();
-    cy.location('pathname').should('eq', '/login');
   });
 });

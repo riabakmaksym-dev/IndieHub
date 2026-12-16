@@ -3,11 +3,15 @@ import SearchBar from '../components/SearchBar';
 import FilterPanel from '../components/FilterPanel';
 import TeamCard from '../components/TeamCard';
 import { useFetch } from '../hooks/useFetch';
+import { useAuth } from '../hooks/useAuth';
+import { useJoinTeam, isUserInTeam } from '../hooks/useJoinTeam';
 import { api } from '../services/api';
 import styles from './Home.module.css';
 
 export const Home = () => {
-  const { data: teams, loading, error } = useFetch(api.getTeams);
+  const { data: teams, loading, error, refetch } = useFetch(api.getTeams);
+  const { user } = useAuth();
+  const { joiningTeamId, joinAlert, setJoinAlert, joinTeam } = useJoinTeam(refetch);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState({
@@ -76,6 +80,19 @@ export const Home = () => {
           </div>
         </div>
 
+        {joinAlert && (
+          <div className={styles.alertSuccess}>
+            <span>{joinAlert}</span>
+            <button
+              type="button"
+              onClick={() => setJoinAlert('')}
+              className={styles.alertClose}
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
         {loading && <div className={styles.statusMessage}>Завантаження команд...</div>}
         {error && <div className={styles.errorMessage}>Помилка: {error}</div>}
 
@@ -99,6 +116,9 @@ export const Home = () => {
               neededRole={team.neededRole}
               membersCount={team.membersCount}
               status={team.status}
+              onJoin={() => joinTeam(team)}
+              isJoined={isUserInTeam(team, user)}
+              isJoining={joiningTeamId === team.id}
             />
           ))}
         </div>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { isUserInTeam } from '../hooks/useJoinTeam';
 import { api } from '../services/api';
 import styles from './Profile.module.css';
 
@@ -22,14 +23,7 @@ export const Profile = () => {
   useEffect(() => {
     if (user) {
       api.getTeams().then((allTeams) => {
-        const myTeams = (allTeams || []).filter((t) => {
-          const isOwner = t.ownerId === user.id || t.authorName === user.username;
-          const isMember = Array.isArray(t.members) && t.members.some(
-            (m) => (m.username && m.username.toLowerCase() === user.username.toLowerCase()) ||
-                   (m.name && m.name.toLowerCase() === user.username.toLowerCase())
-          );
-          return isOwner || isMember;
-        });
+        const myTeams = (allTeams || []).filter((t) => isUserInTeam(t, user));
         setUserTeams(myTeams);
         setLoadingTeams(false);
       });
