@@ -43,9 +43,30 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/developers" element={<Developers />} />
-          <Route path="/teams" element={<Teams />} />
-          <Route path="/teams/:id" element={<TeamDetails />} />
+          <Route
+            path="/developers"
+            element={
+              <ProtectedRoute>
+                <Developers />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/teams"
+            element={
+              <ProtectedRoute>
+                <Teams />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/teams/:id"
+            element={
+              <ProtectedRoute>
+                <TeamDetails />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/create-team"
             element={

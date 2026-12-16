@@ -50,12 +50,16 @@ describe('Каталог команд, пошук, фільтрація та с�
     cy.contains('Echoes of Aether').should('not.exist');
   });
 
-  it('відкриває сторінку усіх команд та переглядає деталі вибраної команди', () => {
+  it('відкриває сторінку Мої команди, перемикає на Усі команди та переглядає деталі вибраної команди', () => {
     cy.get('header').contains('a', 'Мої команди').click();
     cy.location('pathname').should('eq', '/teams');
+    cy.contains('h1', 'Мої команди').should('be.visible');
+    cy.contains('Ви ще не створили власну команду та не вступили в жодну команду.').should('be.visible');
+
+    cy.contains('button', 'Переглянути всі команди').click();
     cy.contains('h1', 'Усі команди').should('be.visible');
 
-    cy.contains('Echoes of Aether')
+    cy.contains('h3', 'Echoes of Aether')
       .closest('div')
       .parent()
       .contains('a', 'Детальніше')
@@ -70,5 +74,45 @@ describe('Каталог команд, пошук, фільтрація та с�
     cy.contains('Учасники команди (4)').should('be.visible');
     cy.contains('Максим Рябак').should('be.visible');
     cy.contains('Керівник').should('be.visible');
+  });
+
+  it('дозволяє вступити до команди, показує її у Моїх командах та профілі', () => {
+    cy.contains('h3', 'Pixel Nomads')
+      .closest('div')
+      .parent()
+      .within(() => {
+        cy.contains('button', 'Вступити').click();
+      });
+
+    cy.contains('✓ Ви успішно вступили до команди "Pixel Nomads"!').should('be.visible');
+
+    cy.get('header').contains('a', 'Мої команди').click();
+    cy.location('pathname').should('eq', '/teams');
+    cy.contains('h1', 'Мої команди').should('be.visible');
+    cy.contains('Pixel Nomads').should('be.visible');
+    cy.contains('Echoes of Aether').should('not.exist');
+
+    cy.contains('h3', 'Pixel Nomads')
+      .closest('div')
+      .parent()
+      .within(() => {
+        cy.contains('button', '✓ У команді').should('be.disabled');
+        cy.contains('a', 'Детальніше').click();
+      });
+
+    cy.location('pathname').should('match', /^\/teams\/.+/);
+    cy.contains('h1', 'Pixel Nomads').should('be.visible');
+    cy.contains('button', '✓ Ви у команді').should('be.disabled');
+
+    cy.visit('/teams/3');
+    cy.contains('button', '+ Вступити до команди').click();
+    cy.contains('✓ Ви успішно вступили до команди "Cyber Heist"!').should('be.visible');
+    cy.contains('button', '✓ Ви у команді').should('be.disabled');
+    cy.contains('Учасники команди (3)').should('be.visible');
+
+    cy.get('header a[href="/profile"]').click();
+    cy.contains('Мої проєкти та команди').should('be.visible');
+    cy.contains('Pixel Nomads').should('be.visible');
+    cy.contains('Cyber Heist').should('be.visible');
   });
 });

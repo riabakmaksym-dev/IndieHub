@@ -27,4 +27,24 @@ describe('TeamCard component', () => {
 
     cy.contains('a', 'Детальніше ➔').should('have.attr', 'href', '/teams/42');
   });
+
+  it('викликає onJoin при натисканні на кнопку вступу та блокує кнопку якщо користувач вже у команді', () => {
+    const onJoin = cy.stub().as('joinHandler');
+    mount(
+      <MemoryRouter>
+        <TeamCard id="42" title="Cyber Journey" onJoin={onJoin} isJoined={false} />
+      </MemoryRouter>
+    );
+
+    cy.contains('button', 'Вступити').should('not.be.disabled').click();
+    cy.get('@joinHandler').should('have.been.calledOnce');
+
+    mount(
+      <MemoryRouter>
+        <TeamCard id="42" title="Cyber Journey" onJoin={onJoin} isJoined={true} />
+      </MemoryRouter>
+    );
+
+    cy.contains('button', '✓ У команді').should('be.disabled');
+  });
 });

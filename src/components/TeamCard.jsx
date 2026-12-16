@@ -8,7 +8,10 @@ export const TeamCard = ({
   description = 'Атмосферна пригода про забуті світи, дослідження та вибір, який змінює історію.',
   neededRole = '2D-художник',
   membersCount = 4,
-  status = 'Розробка'
+  status = 'Розробка',
+  onJoin,
+  isJoined = false,
+  isJoining = false
 }) => {
   return (
     <div className={styles.card}>
@@ -27,9 +30,21 @@ export const TeamCard = ({
 
         <div className={styles.footer}>
           <span>{membersCount} учасників</span>
-          <Link to={`/teams/${id}`} className={styles.detailsLink}>
-            Детальніше ➔
-          </Link>
+          <div className={styles.footerActions}>
+            {onJoin && (
+              <button
+                type="button"
+                className={isJoined ? styles.joinedBtn : styles.joinBtn}
+                onClick={onJoin}
+                disabled={isJoined || isJoining}
+              >
+                {isJoining ? 'Вступ...' : isJoined ? '✓ У команді' : 'Вступити'}
+              </button>
+            )}
+            <Link to={`/teams/${id}`} className={styles.detailsLink}>
+              Детальніше ➔
+            </Link>
+          </div>
         </div>
       </div>
     </div>

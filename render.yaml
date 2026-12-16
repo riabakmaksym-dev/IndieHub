@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: indiehub
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: CYPRESS_INSTALL_BINARY
+        value: "0"
+      - key: JWT_SECRET
+        generateValue: true
